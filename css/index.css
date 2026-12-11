@@ -18,7 +18,7 @@
 .main-image h1 {
     font-size: 7em;
     margin-bottom: .25em;
-}
+}   
 
 .main-image button {
     background-color: var(--color-accent-light);
@@ -31,16 +31,63 @@
 }
 
 .main-image button:hover {
-    font-size: 1.3em;
+    transform: scale(1.05);
+    transition: transform 0.1s ease;
 }
-
-
 
 .experiences-container {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 2em;
-    background-color: var(--white);     
+    flex-direction: row;
+    padding-top: 2em;
+    padding-bottom: 2em;
+    flex-shrink: 0;
+    background-color: var(--white);
+}
+
+.experiences-div {
+    overflow-x: scroll;
+    display: flex;
+    flex-direction: row;
+    gap: 2em;
+    margin-top: 2em;
+    scrollbar-width: none;   
+}
+
+.experience-card {
+    flex: 0 0 20vw; 
+    height: 30vw;
+    background-color: var(--color-accent-light);
+    border-radius: .5em;
+    padding: 1em;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.experience-card:hover {
+    transform: scale(1.05);
+}
+
+.experience-card img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 1em;
+}
+
+.right-scroll, .left-scroll {
+    margin: 2em;
+    margin-top: auto;
+    margin-bottom: auto;
+    display: flex;
+    width: 30px;
+    height: 30px;
+    background-image: url('../imgs/right-arrow.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+
+}
+
+.left-scroll {
+    transform: rotate(180deg);
 }
