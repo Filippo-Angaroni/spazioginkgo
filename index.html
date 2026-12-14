@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 
 <head>
     <meta charset="UTF-8">
@@ -31,43 +31,147 @@
 
     <div class="experiences-container">
 
-        <div class="left-scroll">
-        </div>
-
         <div class="experiences-div">
-            <div class="experience-card">
-                <img src="./imgs/libro.jpg" alt="Esperienza 1">
-                <h2 class="lora-normal">Esperienza 1</h2>
-                <p class="montserrat-regular">Descrizione dell'esperienza 1</p>
+            <div class="experience-card" id="experience-card-1">
+                <div class="experience-card-text">
+                    <h2 class="montserrat-regular">Esperienza 1</h2>
+                    <p class="montserrat-regular">Descrizione dell'esperienza 1</p>
+                </div>
             </div>
-            <div class="experience-card">
-                <img src="./imgs/libro.jpg" alt="Esperienza 1">
-                <h2 class="lora-normal">Esperienza 1</h2>
-                <p class="montserrat-regular">Descrizione dell'esperienza 1</p>
+            <div class="experience-card" id="experience-card-2">
+                <div class="experience-card-text">
+                    <h2 class="montserrat-regular">Esperienza 2</h2>
+                    <p class="montserrat-regular">Descrizione dell'esperienza 2</p>
+                </div>
             </div>
-            <div class="experience-card">
-                <img src="./imgs/libro.jpg" alt="Esperienza 1">
-                <h2 class="lora-normal">Esperienza 1</h2>
-                <p class="montserrat-regular">Descrizione dell'esperienza 1</p>
+            <div class="experience-card" id="experience-card-3">
+                <div class="experience-card-text">
+                    <h2 class="montserrat-regular">Esperienza 3</h2>
+                    <p class="montserrat-regular">Descrizione dell'esperienza 3</p>
+                </div>
             </div>
-            <div class="experience-card">
-                <img src="./imgs/libro.jpg" alt="Esperienza 1">
-                <h2 class="lora-normal">Esperienza 1</h2>
-                <p class="montserrat-regular">Descrizione dell'esperienza 1</p>
+            <div class="experience-card" id="experience-card-4">
+                <div class="experience-card-text">
+                    <h2 class="montserrat-regular">Esperienza 4</h2>
+                    <p class="montserrat-regular">Descrizione dell'esperienza 4</p>
+                </div>
             </div>
-            <div class="experience-card">
-                <img src="./imgs/libro.jpg" alt="Esperienza 1">
-                <h2 class="lora-normal">Esperienza 1</h2>
-                <p class="montserrat-regular">Descrizione dell'esperienza 1</p>
+            <div class="experience-card" id="experience-card-5">
+                <div class="experience-card-text">
+                    <h2 class="montserrat-regular">Esperienza 5</h2>
+                    <p class="montserrat-regular">Descrizione dell'esperienza 5</p>
+                </div>
             </div>
         </div>
 
-        <div class="right-scroll">
+        <div class="experiences-track">
+
+            <div class="left-scroll" onclick="changeCard('left', false)">
+            </div>
+
+            <div class="experiences-dot-container">
+                <div class="experiences-dot" onclick="changeCard(null, true)"></div>
+                <div class="experiences-dot" onclick="changeCard(null, true)"></div>
+                <div class="experiences-dot" onclick="changeCard(null, true)"></div>
+                <div class="experiences-dot" onclick="changeCard(null, true)"></div>
+                <div class="experiences-dot" onclick="changeCard(null, true)"></div>
+            </div>
+
+            <div class="right-scroll" onclick="changeCard('right', false)">
+            </div>
+
+        </div>
+
+
+    </div>
+
+    <div class="experiences-times">
+        <h1 class="lora-normal experiences-times-title">Orari delle Esperienze</h1>
+
+        <div class="experiences-times-days">
+            <div class="experiences-times-day">
+                <a class="montserrat-regular">Lunedì</a>
+            </div>
+            <div class="experiences-times-day">
+                <a class="montserrat-regular">Martedì</a>
+            </div>
+            <div class="experiences-times-day">
+                <a class="montserrat-regular">Mercoledì</a>
+            </div>
+            <div class="experiences-times-day">
+                <a class="montserrat-regular">Giovedì</a>
+            </div>
+            <div class="experiences-times-day">
+                <a class="montserrat-regular">Venerdì</a>
+            </div>
+            <div class="experiences-times-day">
+                <a class="montserrat-regular">Sabato</a>
+            </div>
+            <div class="experiences-times-day">
+                <a class="montserrat-regular">Domenica</a>
+            </div>
         </div>
 
     </div>
 
-
 </body>
+
+<script>
+
+    const experience_cards = document.getElementsByClassName("experience-card");
+    const experience_dots = document.getElementsByClassName("experiences-dot");
+
+    experience_cards[0].classList.add("selected");
+    experience_dots[0].classList.add("selected");
+
+    for (let i = 0; i < experience_cards.length; i++) {
+        let experience_card = experience_cards[i];
+        let experience_dot = experience_dots[i];
+        experience_card.addEventListener("pointerenter", () => {
+            changeCard(null, true);
+            experience_card.classList.add("selected");
+            experience_dot.classList.add("selected");
+        });
+    };
+
+
+    // Handle button clicks to change the selected card
+    function changeCard(direction, selected) {
+        if (selected === true) {
+            for (let i = 0; i < experience_cards.length; i++) {
+                let experience_card = experience_cards[i];
+                if (experience_card.classList.contains("selected")) {
+                    experience_card.classList.remove("selected");
+                    experience_dots[i].classList.remove("selected");
+                    break;
+                }
+            }
+            return 0;
+        }
+
+        for (let i = 0; i < experience_cards.length; i++) {
+            let experience_card = experience_cards[i]; 
+            if (experience_card.classList.contains("selected")) {
+                if (direction === "left" && i > 0) {
+                    experience_card.classList.remove("selected");
+                    experience_cards[i-1].classList.add("selected");
+                    experience_cards[i-1].scrollIntoView({ behavior: 'smooth', inline: 'center' });
+                    experience_dots[i].classList.remove("selected");
+                    experience_dots[i-1].classList.add("selected");
+                    return 0;
+                }
+                if (direction === "right" && i < experience_cards.length - 1) {
+                    experience_card.classList.remove("selected");
+                    experience_cards[i+1].classList.add("selected");
+                    experience_cards[i+1].scrollIntoView({ behavior: 'smooth', inline: 'center' });
+                    experience_dots[i].classList.remove("selected");
+                    experience_dots[i+1].classList.add("selected");
+                    return 0;
+                }
+
+            }
+        }
+    }
+</script>
 
 </html>
