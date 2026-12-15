@@ -16,6 +16,7 @@
             })
             .catch(error => console.error('Errore nel caricamento dell\'header:', error));
     </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.7.1/papaparse.min.js"></script>
 </head>
 <div id="header-placeholder"></div>
 
@@ -29,87 +30,50 @@
         </div>
     </div>
 
-    <div class="experiences-container">
+    <!-- Experiences slideshow -->
+    <div class="experiences-section">
 
-        <div class="experiences-div">
-            <div class="experience-card" id="experience-card-1">
-                <div class="experience-card-text">
+        <div class="experiences-container">
+            
+            <div class="experience" style="background-image: url('./imgs/tazza.jpg');">
+                <div class="experience-overlay">
                     <h2 class="montserrat-regular">Esperienza 1</h2>
-                    <p class="montserrat-regular">Descrizione dell'esperienza 1</p>
+                    <p class="montserrat-regular">Descrizione dell'esperienza 1.</p>
                 </div>
             </div>
-            <div class="experience-card" id="experience-card-2">
-                <div class="experience-card-text">
+            
+            <div class="experience" style="background-image: url('./imgs/libro.jpg');">
+                <div class="experience-overlay">
                     <h2 class="montserrat-regular">Esperienza 2</h2>
-                    <p class="montserrat-regular">Descrizione dell'esperienza 2</p>
+                    <p class="montserrat-regular">Descrizione dell'esperienza 2.</p>
                 </div>
             </div>
-            <div class="experience-card" id="experience-card-3">
-                <div class="experience-card-text">
-                    <h2 class="montserrat-regular">Esperienza 3</h2>
-                    <p class="montserrat-regular">Descrizione dell'esperienza 3</p>
-                </div>
-            </div>
-            <div class="experience-card" id="experience-card-4">
-                <div class="experience-card-text">
-                    <h2 class="montserrat-regular">Esperienza 4</h2>
-                    <p class="montserrat-regular">Descrizione dell'esperienza 4</p>
-                </div>
-            </div>
-            <div class="experience-card" id="experience-card-5">
-                <div class="experience-card-text">
-                    <h2 class="montserrat-regular">Esperienza 5</h2>
-                    <p class="montserrat-regular">Descrizione dell'esperienza 5</p>
-                </div>
-            </div>
-        </div>
 
-        <div class="experiences-track">
-
-            <div class="left-scroll" onclick="changeCard('left', false)">
+            <div class="experiences-arrow left" onclick="changeExperience('left')">
+                <img src="./svgs/arrow.svg">
             </div>
-
-            <div class="experiences-dot-container">
-                <div class="experiences-dot" onclick="changeCard(null, true)"></div>
-                <div class="experiences-dot" onclick="changeCard(null, true)"></div>
-                <div class="experiences-dot" onclick="changeCard(null, true)"></div>
-                <div class="experiences-dot" onclick="changeCard(null, true)"></div>
-                <div class="experiences-dot" onclick="changeCard(null, true)"></div>
-            </div>
-
-            <div class="right-scroll" onclick="changeCard('right', false)">
+        
+            <div class="experiences-arrow right" onclick="changeExperience('right')">
+                <img src="./svgs/arrow.svg">
             </div>
 
         </div>
-
 
     </div>
+   
+    <div class="calendar-section">
+        <div class="calendar-container">
 
-    <div class="experiences-times">
-        <h1 class="lora-normal experiences-times-title">Orari delle Esperienze</h1>
+            <h1 class="lora-regular calendar-title">Calendario Eventi</h1>
 
-        <div class="experiences-times-days">
-            <div class="experiences-times-day">
-                <a class="montserrat-regular">Lunedì</a>
+            <div id="calendar-months" class="calendar-months">
+                
             </div>
-            <div class="experiences-times-day">
-                <a class="montserrat-regular">Martedì</a>
+            
+            <div id="calendar-events" class="calendar-events">
+                
             </div>
-            <div class="experiences-times-day">
-                <a class="montserrat-regular">Mercoledì</a>
-            </div>
-            <div class="experiences-times-day">
-                <a class="montserrat-regular">Giovedì</a>
-            </div>
-            <div class="experiences-times-day">
-                <a class="montserrat-regular">Venerdì</a>
-            </div>
-            <div class="experiences-times-day">
-                <a class="montserrat-regular">Sabato</a>
-            </div>
-            <div class="experiences-times-day">
-                <a class="montserrat-regular">Domenica</a>
-            </div>
+
         </div>
 
     </div>
@@ -118,60 +82,122 @@
 
 <script>
 
-    const experience_cards = document.getElementsByClassName("experience-card");
-    const experience_dots = document.getElementsByClassName("experiences-dot");
+    //Inizialize Experience
+    const experiences = document.getElementsByClassName("experience");
+    experiences[0].classList.add("current");
 
-    experience_cards[0].classList.add("selected");
-    experience_dots[0].classList.add("selected");
-
-    for (let i = 0; i < experience_cards.length; i++) {
-        let experience_card = experience_cards[i];
-        let experience_dot = experience_dots[i];
-        experience_card.addEventListener("pointerenter", () => {
-            changeCard(null, true);
-            experience_card.classList.add("selected");
-            experience_dot.classList.add("selected");
-        });
-    };
-
-
-    // Handle button clicks to change the selected card
-    function changeCard(direction, selected) {
-        if (selected === true) {
-            for (let i = 0; i < experience_cards.length; i++) {
-                let experience_card = experience_cards[i];
-                if (experience_card.classList.contains("selected")) {
-                    experience_card.classList.remove("selected");
-                    experience_dots[i].classList.remove("selected");
-                    break;
-                }
-            }
-            return 0;
-        }
-
-        for (let i = 0; i < experience_cards.length; i++) {
-            let experience_card = experience_cards[i]; 
-            if (experience_card.classList.contains("selected")) {
-                if (direction === "left" && i > 0) {
-                    experience_card.classList.remove("selected");
-                    experience_cards[i-1].classList.add("selected");
-                    experience_cards[i-1].scrollIntoView({ behavior: 'smooth', inline: 'center' });
-                    experience_dots[i].classList.remove("selected");
-                    experience_dots[i-1].classList.add("selected");
+    function changeExperience(direction) {
+        for (let i = 0; i < experiences.length; i++) {
+            if (experiences[i].classList.contains("current")) {
+                if (direction == "left" && i > 0) {
+                    experiences[i].classList.remove("current");
+                    experiences[i-1].classList.add("current");
+                    return 0;
+                } else if (direction == "right" && i < experiences.length - 1) {
+                    experiences[i].classList.remove("current");
+                    experiences[i+1].classList.add("current");
                     return 0;
                 }
-                if (direction === "right" && i < experience_cards.length - 1) {
-                    experience_card.classList.remove("selected");
-                    experience_cards[i+1].classList.add("selected");
-                    experience_cards[i+1].scrollIntoView({ behavior: 'smooth', inline: 'center' });
-                    experience_dots[i].classList.remove("selected");
-                    experience_dots[i+1].classList.add("selected");
-                    return 0;
-                }
-
             }
         }
     }
+
+    let selectedMonth = "";
+
+    //Create the calendar event list of the selected month
+    function createCalendarEvents(data, caller) {
+        selectedMonth = caller.innerHTML;
+        document.getElementById("calendar-events").innerHTML = "";
+        for (let i = 0; i < data.length; i++) {
+            let calendarEventHTML = `<div class="calendar-event">
+                    <div class="calendar-date-container">
+                        <h1 class="lora-bold">${data[i].Number}</h1>
+                        <p class="lora-bold">${data[i].Day}</p>
+                    </div>
+
+                    <div class="calendar-event-divisor"></div>
+
+                    <div class="calendar-event-description">
+                        <div class="calendar-event-date">
+                            <p class="lora-normal">&#128336; ${data[i].Hours}</p>
+                        </div>
+                        <h2 class="montserrat-bold">${data[i].Title}</h2>
+                        <p class="montserrat-normal">${data[i].Description}</p>
+                    </div>
+
+                </div>`
+            if (caller.innerHTML === data[i].Month) {
+                document.getElementById("calendar-events").insertAdjacentHTML("beforeend", calendarEventHTML);
+            }
+        }        
+    }
+
+    //Create Calendar Button ad add eventListeners
+    function createCalendar(data) {
+
+        console.log(data);
+
+        const calendarMonths = document.getElementById("calendar-months");
+
+        for (let row = 1; row < data.length; row++) {
+
+            if (calendarMonths.children.length == 0) {
+                calendarMonths.insertAdjacentHTML("beforeend", `<a class="montserrat-normal calendar-months-button selected">${data[0].Month}</a>`);
+            }
+
+            let isMonthInitialized = false;
+
+            for (let i = 0; i < calendarMonths.children.length; i++) {
+                if (calendarMonths.children[i].innerHTML == data[row].Month) {
+                    isMonthInitialized = true;
+                    break;
+                }
+            }
+
+            if (!isMonthInitialized) {
+                calendarMonths.insertAdjacentHTML("beforeend", `<a class="montserrat-normal calendar-months-button">${data[row].Month}</a>`);
+            }
+            
+        }
+
+        for (let monthIndex = 0; monthIndex < calendarMonths.children.length; monthIndex++){
+            
+            let currentMonth = calendarMonths.children[monthIndex];
+
+            currentMonth.addEventListener("click", (event) => {
+                createCalendarEvents(data, event.srcElement);
+                for (let i = 0; i < calendarMonths.children.length; i++) {
+                    calendarMonths.children[i].classList.remove("selected");
+                }
+                currentMonth.classList.add("selected");
+            })
+
+            if (monthIndex == 0) {
+                createCalendarEvents(data, currentMonth);
+            }
+
+        }
+
+    }
+
+    //Read data from events.csv and call the function to create the calendar
+    async function loadEvents() {
+
+        await Papa.parse("./csv/events.csv", {
+            download: true,
+            header: true,
+            complete: (results) => {
+                createCalendar(results.data);
+
+            }
+        });
+
+
+    }
+
+    loadEvents();
+
+
 </script>
 
 </html>
