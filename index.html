@@ -5,234 +5,69 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spazio Ginkgo</title>
+    <meta name="description" content="Spazio Ginkgo: le nostre esperienze e il calendario degli eventi.">
+    <link rel="icon" href="./imgs/Logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./css/root.css">
     <link rel="stylesheet" href="./css/index.css">
-    <link rel="icon" href="./imgs/Logo.svg" type="image/x-icon">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.7.1/papaparse.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.7.1/papaparse.min.js" defer></script>
+    <script src="./js/index.js" defer></script>
+    <script src="./js/header.js" defer></script>
 </head>
 
-<header id="main-header" class="main-header">
-    <div class="header-logo">
-        <a href="./">
-            <img src="./imgs/Logo.svg" alt="Logo">
-        </a>
-    </div>
-
-    <button class="header-menu" onclick="toggleNav()">
-        <span class="header-menu-toggle-line"></span>
-        <span class="header-menu-toggle-line"></span>
-        <span class="header-menu-toggle-line"></span>
-    </button>
-
-    <nav id="header-nav" class="header-nav">
-        <ul>
-            <li><a href="./chi-siamo.html">Chi siamo</a></li>
-            <li><a href="./spazio.html">Spazio</a></li>
-            <li><a href="./eventi.html">Eventi</a></li>
-            <li><a href="./contatti.html">Contatti</a></li>
-            <li><a href="./collaborazioni.html">Collaborazioni</a></li>
-        </ul>
-    </nav>
-
-    <script>
-        
-        function toggleNav() {
-            const headerNav = document.getElementById("header-nav");
-            if (headerNav.classList.contains("is-open")) {
-                headerNav.classList.remove("is-open");
-            } else {
-                headerNav.classList.add("is-open");
-            }
-        }
-
-    </script>
-
-</header>
-
 <body>
-    
-    
 
-    <div class="main-image-container">
-        <div class="main-image">
-            <h1 class="lora-normal">Spazio Ginkgo</h1>
-            <a href="#experience-section" class="montserrat-semi-bold">Scopri i nostri servizi</a>
+    <div id="header-placeholder"></div>
+
+    <main>
+
+        <div class="main-image-container">
+            <div class="main-image">
+                <h1 class="lora-normal">Spazio Ginkgo</h1>
+                <a class="montserrat-semi-bold" href="#experience-section">Scopri i nostri servizi</a>
+            </div>
         </div>
-    </div>
 
-    <!-- Experiences slideshow -->
-    <div id="experience-section" class="section bg-main">
+        <section id="experience-section" class="section bg-main">
+            <h2 class="lora-normal section-title">Le nostre esperienze</h2>
 
-        <h1 class="lora-normal section-title">Le nostre esperienze</h1>
-
-        <div class="experiences-container default-box-shadow">
-            
-            <div class="experience">
-                <img class="image-zoom" src="./imgs/tazza.jpg">
-                <div class="overlay light-overlay overlay-bottom-left experience-overlay">
-                    <h3 class="montserrat-bold">Esperienza </h3>
-                    <p class="montserrat-normal">Descrizione dell'esperienza 1.</p>
+            <div class="experiences-container default-box-shadow">
+                <div class="experience current">
+                    <img class="image-zoom" src="./imgs/tazza.jpg" alt="Tazza">
+                    <div class="experience-overlay overlay light-overlay overlay-bottom-left">
+                        <h3 class="montserrat-bold">Esperienza</h3>
+                        <p class="montserrat-normal">Descrizione dell'esperienza 1.</p>
+                    </div>
                 </div>
-            </div>
-            
-            <div class="experience">
-                <img class="image-zoom" src="imgs/libro.jpg">
-                <div class="experience-overlay overlay light-overlay overlay-bottom-left">
-                    <h3 class="montserrat-bold">Esperienza </h3>
-                    <p class="montserrat-normal">Descrizione dell'esperienza 2.</p>
+
+                <div class="experience">
+                    <img class="image-zoom" src="./imgs/libro.jpg" alt="Libro">
+                    <div class="experience-overlay overlay light-overlay overlay-bottom-left">
+                        <h3 class="montserrat-bold">Esperienza</h3>
+                        <p class="montserrat-normal">Descrizione dell'esperienza 2.</p>
+                    </div>
                 </div>
+
+                <button type="button" class="experiences-arrow left overlay light-overlay overlay-bottom-right" data-direction="left" aria-label="Esperienza precedente">
+                    <img src="./svgs/arrow.svg" alt="">
+                </button>
+
+                <button type="button" class="experiences-arrow right overlay light-overlay overlay-bottom-right" data-direction="right" aria-label="Esperienza successiva">
+                    <img src="./svgs/arrow.svg" alt="">
+                </button>
             </div>
+        </section>
 
-            <div class="experiences-arrow left overlay dark-overlay overlay-bottom-right" onclick="changeExperience('left')">
-                <img src="./svgs/arrow.svg">
+        <section id="calendar-section" class="section bg-secondary">
+            <h2 class="lora-normal section-title">Calendario eventi</h2>
+
+            <div class="calendar-container">
+                <div id="calendar-months" class="calendar-months"></div>
+                <div id="calendar-events" class="calendar-events" aria-live="polite"></div>
             </div>
-        
-            <div class="experiences-arrow right overlay dark-overlay overlay-bottom-right" onclick="changeExperience('right')">
-                <img src="./svgs/arrow.svg">
-            </div>
+        </section>
 
-        </div>
-
-    </div>
-   
-    <div class="section bg-secondary">
-
-        <h2 class="lora-normal section-title">Calendario Eventi</h2>
-
-        <div class="calendar-container">
-
-
-
-            <div id="calendar-months" class="calendar-months">
-                
-            </div>
-            
-            <div id="calendar-events" class="calendar-events">
-                
-            </div>
-
-        </div>
-
-    </div>
+    </main>
 
 </body>
-
-<script>
-
-    //Inizialize Experience
-    const experiences = document.getElementsByClassName("experience");
-    experiences[0].classList.add("current");
-
-    function changeExperience(direction) {
-        for (let i = 0; i < experiences.length; i++) {
-            if (experiences[i].classList.contains("current")) {
-                if (direction == "left" && i > 0) {
-                    experiences[i].classList.remove("current");
-                    experiences[i-1].classList.add("current");
-                    return 0;
-                } else if (direction == "right" && i < experiences.length - 1) {
-                    experiences[i].classList.remove("current");
-                    experiences[i+1].classList.add("current");
-                    return 0;
-                }
-            }
-        }
-    }
-
-    let selectedMonth = "";
-
-    //Create the calendar event list of the selected month
-    function createCalendarEvents(data, caller) {
-        selectedMonth = caller.innerHTML;
-        document.getElementById("calendar-events").innerHTML = "";
-        for (let i = 0; i < data.length; i++) {
-            let calendarEventHTML = `<div class="calendar-event default-box-shadow">
-                    <div class="calendar-date-container">
-                        <h3 class="lora-bold">${data[i].Number}</h3>
-                        <p class="lora-bold">${data[i].Day}</p>
-                    </div>
-
-                    <div class="calendar-event-divisor"></div>
-
-                    <div class="calendar-event-description">
-                        <div class="calendar-event-date">
-                            <p class="lora-normal">&#128336; ${data[i].Hours}</p>
-                        </div>
-                        <h3 class="montserrat-bold">${data[i].Title}</h3>
-                        <p class="montserrat-normal">${data[i].Description}</p>
-                    </div>
-
-                </div>`
-            if (caller.innerHTML === data[i].Month) {
-                document.getElementById("calendar-events").insertAdjacentHTML("beforeend", calendarEventHTML);
-            }
-        }        
-    }
-
-    //Create Calendar Button ad add eventListeners
-    function createCalendar(data) {
-
-
-        const calendarMonths = document.getElementById("calendar-months");
-        
-        for (let row = 1; row < data.length; row++) {
-
-            if (calendarMonths.children.length == 0) {
-                calendarMonths.insertAdjacentHTML("beforeend", `<a class="montserrat-normal calendar-months-button selected">${data[0].Month}</a>`);
-            }
-
-            let isMonthInitialized = false;
-
-            for (let i = 0; i < calendarMonths.children.length; i++) {
-                if (calendarMonths.children[i].innerHTML == data[row].Month) {
-                    isMonthInitialized = true;
-                    break;
-                }
-            }
-
-            if (!isMonthInitialized) {
-                calendarMonths.insertAdjacentHTML("beforeend", `<a class="montserrat-normal calendar-months-button">${data[row].Month}</a>`);
-            }
-            
-        }
-
-        for (let monthIndex = 0; monthIndex < calendarMonths.children.length; monthIndex++){
-            
-            let currentMonth = calendarMonths.children[monthIndex];
-
-            currentMonth.addEventListener("click", (event) => {
-                createCalendarEvents(data, event.currentTarget);
-                for (let i = 0; i < calendarMonths.children.length; i++) {
-                    calendarMonths.children[i].classList.remove("selected");
-                }
-                currentMonth.classList.add("selected");
-            })
-
-            if (monthIndex == 0) {
-                createCalendarEvents(data, currentMonth);
-            }
-
-        }
-
-    }
-
-    //Read data from events.csv and call the function to create the calendar
-    async function loadEvents() {
-
-        await Papa.parse("./csv/events.csv", {
-            download: true,
-            header: true,
-            complete: (results) => {
-                createCalendar(results.data);
-
-            }
-        });
-
-    }
-
-    loadEvents();
-
-
-</script>
 
 </html>

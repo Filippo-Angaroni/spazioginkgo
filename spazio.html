@@ -4,212 +4,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spazio Ginkgo</title>
+    <title>Spazio | Spazio Ginkgo</title>
+    <meta name="description" content="Le stanze di Spazio Ginkgo: palestra, sala relax e spogliatoi.">
+    <link rel="icon" href="./imgs/Logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./css/root.css">
     <link rel="stylesheet" href="./css/spazio.css">
-    <link rel="icon" href="./imgs/Logo.svg" type="image/x-icon">
-
+    <script src="./js/header.js" defer></script>
 </head>
-
-<header id="main-header" class="main-header">
-    <div class="header-logo">
-        <a href="./">
-            <img src="./imgs/Logo.svg" alt="Logo">
-        </a>
-    </div>
-
-    <button class="header-menu" onclick="toggleNav()">
-        <span class="header-menu-toggle-line"></span>
-        <span class="header-menu-toggle-line"></span>
-        <span class="header-menu-toggle-line"></span>
-    </button>
-
-    <nav id="header-nav" class="header-nav">
-        <ul>
-            <li><a href="./chi-siamo.html">Chi siamo</a></li>
-            <li><a href="./spazio.html">Spazio</a></li>
-            <li><a href="./eventi.html">Eventi</a></li>
-            <li><a href="./contatti.html">Contatti</a></li>
-            <li><a href="./collaborazioni.html">Collaborazioni</a></li>
-        </ul>
-    </nav>
-
-    <script>
-        
-        function toggleNav() {
-            const headerNav = document.getElementById("header-nav");
-            if (headerNav.classList.contains("is-open")) {
-                headerNav.classList.remove("is-open");
-            } else {
-                headerNav.classList.add("is-open");
-            }
-        }
-
-    </script>
-
-</header>
-
 
 <body>
 
-    <div id="main-image-container" class="main-image-container">
-        <div class="main-image">
-            <h1 class="lora-normal page-title">Un luogo pensato per il tuo <span class="underline-text lora-italic">benessere</span></h1>
-            <a class="montserrat-semi-bold" href="#gym-section">Scopri le nostre stanze</a>
-        </div>
-    </div>
+    <div id="header-placeholder"></div>
 
-    <div id="section-container" class="section-container">
+    <main>
 
-
-        <!-- <div id="scroll-position-container" class="scroll-position-container">
-            <div id="scroll-position-container-bg" class="scroll-position-container-bg">
-                <div id="scroll-position-track" class="scroll-position-track">
-                    <div id="scroll-position-fill" class="scroll-position-fill"></div>
-                </div>
+        <div class="main-image-container">
+            <div class="main-image">
+                <h1 class="lora-normal page-title">Un luogo pensato per il tuo <span class="underline-text lora-italic">benessere</span></h1>
+                <a class="montserrat-semi-bold" href="#gym-section">Scopri le nostre stanze</a>
             </div>
-        </div> -->
+        </div>
 
-
-        <div id="gym-section" class="section bg-main">
-
+        <section id="gym-section" class="section bg-main">
             <div class="space-container">
-
                 <div class="space-text-container">
-
                     <h2 class="space-title lora-bold">La nostra <span class="lora-italic">palestra</span></h2>
                     <p class="space-description montserrat-normal">Uno spazio luminoso e raccolto, pensato per muoversi senza fretta né rumore. Parquet, luce naturale, specchi e tappetini accompagnano pratiche a corpo libero, mobilità e allenamento consapevole, lasciando sempre respiro al gesto.</p>
-
                 </div>
-
                 <div class="space-image-container default-box-shadow">
-                    <img class="image-zoom" src="./imgs/gym/gym1.jpg">
-                    <div class="overlay light-overlay overlay-bottom-left">
+                    <img class="image-zoom" src="./imgs/gym/gym1.jpg" alt="Palestra di Spazio Ginkgo">
+                    <div class="overlay light-overlay overlay-bottom-right">
                         <h2>Palestra</h2>
                     </div>
                 </div>
-                
             </div>
+        </section>
 
-        </div>
-
-        <div id="relax-section" class="section bg-secondary">
-
+        <section id="relax-section" class="section bg-secondary">
             <div class="space-container">
-
                 <div class="space-text-container">
-
                     <h2 class="space-title lora-bold">La nostra <span class="lora-italic">sala relax</span></h2>
                     <p class="space-description montserrat-normal">Un passaggio lento tra l’energia del corpo e la quiete della mente. Sedute morbide, letture e pause senza schermi offrono un rifugio discreto dove fermarsi prima o dopo una sessione, o semplicemente ritrovare il ritmo.</p>
-
                 </div>
-
                 <div class="space-image-container default-box-shadow">
-                    <img class="image-zoom" src="./imgs/relax/relax1.jpg">
-                    <div class="overlay light-overlay overlay-bottom-left">
+                    <img class="image-zoom" src="./imgs/relax/relax1.jpg" alt="Sala relax di Spazio Ginkgo" loading="lazy">
+                    <div class="overlay light-overlay overlay-bottom-right">
                         <h2>Sala relax</h2>
                     </div>
                 </div>
-                
             </div>
+        </section>
 
-        </div>
-
-        <div id="changin-room-section" class="section bg-main">
-
+        <section id="changing-room-section" class="section bg-main">
             <div class="space-container">
-
                 <div class="space-text-container">
-
                     <h2 class="space-title lora-bold">I nostri <span class="lora-italic">spogliatoi</span></h2>
                     <p class="space-description montserrat-normal">Essenziali, curati e progettati per accompagnare l’inizio e la fine della giornata con naturalezza. Materiali caldi, ordine visivo e zone cambiate comode trasformano anche i minuti di preparazione in parte dell’esperienza.</p>
-
                 </div>
-
                 <div class="space-image-container default-box-shadow">
-                    <img class="image-zoom" src="./imgs/changing-room/changing-room1.jpg">
-                    <div class="overlay light-overlay overlay-bottom-left">
+                    <img class="image-zoom" src="./imgs/changing-room/changing-room1.jpg" alt="Spogliatoi di Spazio Ginkgo" loading="lazy">
+                    <div class="overlay light-overlay overlay-bottom-right">
                         <h2>Spogliatoi</h2>
                     </div>
                 </div>
-                
             </div>
+        </section>
 
-        </div>
-
-    </div>
+    </main>
 
 </body>
-
-<script>
-
-    // const header = document.getElementById("main-header")
-    // const mainContainer = document.getElementById("main-image-container");
-    // const sectionContainer = document.getElementById("section-container");
-    // const scrollContainer = document.getElementById("scroll-position-container");
-    // const scrollTrack = document.getElementById("scroll-position-track");
-    // const scrollFill = document.getElementById("scroll-position-fill");
-
-
-
-    // function updateProgressBar() {
-    //     const rectHeader = header.getBoundingClientRect();
-    //     const rectMainImage = mainContainer.getBoundingClientRect();
-    //     const rectSection = sectionContainer.getBoundingClientRect();
-
-        
-        
-    //     let progressPercentage = (-(window.innerHeight - rectHeader.height + rectMainImage.top)) / (rectSection.height - window.innerHeight) * 100
- 
-    //     let progressString;
-
-    //     if (progressPercentage > 0) {
-    //         progressString = `${progressPercentage}%`
-    //     } else {
-    //         progressString = "0%";
-    //     }
-
-        
-    //     console.log(window.scrollY);
-
-    //     scrollFill.style.width = progressString;
-
-
-
-    // }
-
-    // function scrollToPointer(e) {
-    //     const rectHeader = header.getBoundingClientRect();
-    //     const rectMainImage = mainContainer.getBoundingClientRect();
-    //     const rectSection = sectionContainer.getBoundingClientRect();
-    //     const rectScroll = scrollContainer.getBoundingClientRect();
-    //     const rectTrack = scrollTrack.getBoundingClientRect();
-
-    //     let scrollTrackWidth = rectTrack.width;
-    //     let mouseRelative = e.clientX - rectTrack.left;
-    //     mouseRelative = Math.max(0, mouseRelative);
-
-    //     let mousePercentage = (mouseRelative / scrollTrackWidth);
-
-       
-
-    //     let scrollPos = Math.max(rectMainImage.height, rectSection.height * mousePercentage + rectMainImage.height - window.innerHeight);
-
-    //     window.scrollTo({
-    //         top: scrollPos,
-    //         behavior: "auto"
-    //     });
-
-
-    //     console.log(window.scrollY, rectMainImage.height + rectSection.height - window.innerHeight);
-    // }
-
-    // window.addEventListener("scroll", updateProgressBar);
-
-    // scrollContainer.addEventListener("pointermove", (e) => {
-    //     scrollToPointer(e);
-    // })
-
-</script>
 
 </html>

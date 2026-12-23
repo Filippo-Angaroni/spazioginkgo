@@ -1,11 +1,11 @@
-<header id="main-header" class="main-header">
+<header class="main-header">
     <div class="header-logo">
         <a href="./">
-            <img src="./imgs/Logo.svg" alt="Logo">
+            <img src="./imgs/Logo.svg" alt="Spazio Ginkgo, torna alla home">
         </a>
     </div>
 
-    <button class="header-menu" onclick="toggleNav()">
+    <button type="button" class="header-menu" aria-label="Menu" aria-expanded="false" aria-controls="header-nav">
         <span class="header-menu-toggle-line"></span>
         <span class="header-menu-toggle-line"></span>
         <span class="header-menu-toggle-line"></span>
@@ -20,18 +20,4 @@
             <li><a href="./collaborazioni.html">Collaborazioni</a></li>
         </ul>
     </nav>
-
-    <script>
-        
-        function toggleNav() {
-            const headerNav = document.getElementById("header-nav");
-            if (headerNav.classList.contains("is-open")) {
-                headerNav.classList.remove("is-open");
-            } else {
-                headerNav.classList.add("is-open");
-            }
-        }
-
-    </script>
-
 </header>

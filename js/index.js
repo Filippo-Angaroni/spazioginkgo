@@ -1,0 +1,107 @@
+// ---------- Esperienze ----------
+
+const slider = document.querySelector(".experiences-container");
+const experiences = slider.querySelectorAll(".experience");
+let currentIndex = 0;
+
+function changeExperience(direction) {
+    const step = direction === "left" ? -1 : 1;
+    const nextIndex = currentIndex + step;
+    if (nextIndex < 0 || nextIndex >= experiences.length) return;
+
+    experiences[currentIndex].classList.remove("current");
+    experiences[nextIndex].classList.add("current");
+    currentIndex = nextIndex;
+}
+
+slider.querySelectorAll(".experiences-arrow").forEach((arrow) => {
+    arrow.addEventListener("click", () => changeExperience(arrow.dataset.direction));
+});
+
+// Swipe su touch
+let startX = 0;
+let startY = 0;
+
+slider.addEventListener("touchstart", (event) => {
+    startX = event.touches[0].clientX;
+    startY = event.touches[0].clientY;
+}, { passive: true });
+
+slider.addEventListener("touchend", (event) => {
+    const dx = event.changedTouches[0].clientX - startX;
+    const dy = event.changedTouches[0].clientY - startY;
+
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+        changeExperience(dx < 0 ? "right" : "left");
+    }
+}, { passive: true });
+
+
+// ---------- Calendario ----------
+
+const monthsContainer = document.getElementById("calendar-months");
+const eventsContainer = document.getElementById("calendar-events");
+
+function eventTemplate(event) {
+    const hours = event.Hours
+        ? `<div class="calendar-event-date"><img src="../svgs/clock.svg" width="20px"><p class="lora-normal">${event.Hours}</p></div>`
+        : "";
+
+    return `
+        <article class="calendar-event default-box-shadow">
+            <div class="calendar-date-container">
+                <h3 class="lora-bold">${event.Number}</h3>
+                <p class="lora-bold">${event.Day}</p>
+            </div>
+            <div class="calendar-event-divisor"></div>
+            <div class="calendar-event-description">
+                ${hours}
+                <h3 class="montserrat-bold">${event.Title}</h3>
+                <p class="montserrat-normal">${event.Description}</p>
+            </div>
+        </article>`;
+}
+
+function showMonth(events, month) {
+    eventsContainer.innerHTML = events
+        .filter((event) => event.Month === month)
+        .map(eventTemplate)
+        .join("");
+
+    monthsContainer.querySelectorAll("button").forEach((button) => {
+        const isSelected = button.textContent === month;
+        button.classList.toggle("selected", isSelected);
+        button.setAttribute("aria-pressed", isSelected);
+    });
+}
+
+function createCalendar(events) {
+    const months = [...new Set(events.map((event) => event.Month))];
+
+    if (months.length === 0) {
+        eventsContainer.textContent = "Nessun evento in programma.";
+        return;
+    }
+
+    months.forEach((month) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "montserrat-normal calendar-months-button";
+        button.textContent = month;
+        button.addEventListener("click", () => showMonth(events, month));
+        monthsContainer.append(button);
+    });
+
+    showMonth(events, months[0]);
+}
+
+Papa.parse("./csv/events.csv", {
+    download: true,
+    header: true,
+    skipEmptyLines: true,
+    complete: (results) => createCalendar(results.data),
+    error: (error) => {
+        console.error("Errore nel caricamento degli eventi:", error);
+        eventsContainer.textContent = "Non è stato possibile caricare gli eventi. Ricarica la pagina.";
+    }
+});
