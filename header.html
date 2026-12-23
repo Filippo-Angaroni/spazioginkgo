@@ -1,17 +1,37 @@
-<header class="main-header">
+<header id="main-header" class="main-header">
     <div class="header-logo">
-        <img src="./imgs/Logo.svg" alt="Logo">
+        <a href="./">
+            <img src="./imgs/Logo.svg" alt="Logo">
+        </a>
     </div>
 
-    <nav class="header-nav">
+    <button class="header-menu" onclick="toggleNav()">
+        <span class="header-menu-toggle-line"></span>
+        <span class="header-menu-toggle-line"></span>
+        <span class="header-menu-toggle-line"></span>
+    </button>
+
+    <nav id="header-nav" class="header-nav">
         <ul>
-            <li><a href="#chi-siamo">Chi siamo</a></li>
-            <li><a href="#spazio">Spazio</a></li>
-            <li><a href="#eventi">Eventi</a></li>
-            <li><a href="#contatti">Contatti</a></li>
-            <li><a href="#collaborazioni">Collaborazioni</a></li>
+            <li><a href="./chi-siamo.html">Chi siamo</a></li>
+            <li><a href="./spazio.html">Spazio</a></li>
+            <li><a href="./eventi.html">Eventi</a></li>
+            <li><a href="./contatti.html">Contatti</a></li>
+            <li><a href="./collaborazioni.html">Collaborazioni</a></li>
         </ul>
     </nav>
-</header>
 
-<div class="content-spacer"></div>
+    <script>
+        
+        function toggleNav() {
+            const headerNav = document.getElementById("header-nav");
+            if (headerNav.classList.contains("is-open")) {
+                headerNav.classList.remove("is-open");
+            } else {
+                headerNav.classList.add("is-open");
+            }
+        }
+
+    </script>
+
+</header>

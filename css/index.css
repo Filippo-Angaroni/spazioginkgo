@@ -1,194 +1,110 @@
-.main-image-container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+/* =========================================================
+   index.css
+   1. Esperienze
+   2. Calendario
+   3. Tablet e desktop (da 769px)
+   Base = mobile, come in root.css
+   ========================================================= */
 
-.main-image {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: calc(100vh);
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url('../imgs/specchio.jpg') no-repeat center center;
-    color: var(--white);
-}
 
-.main-image h1 {
-    font-size: 7em;
-    margin-bottom: .25em;
-}   
-
-.main-image button {
-    background-color: var(--color-accent-dark);
-    color: var(--white);
-    padding: 0.5em 1.5em;
-    border: none;
-    border-radius: 1em;
-    font-size: 1.2em; 
-    cursor: pointer;
-}
-
-.main-image button:hover {
-    transform: scale(1.05);
-    transition: transform 0.1s ease;
-}
-
-/* Experiences Section */
-
-.experiences-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--background-main);
-    padding: 4em;
-}
+/* ---------- 1. Esperienze ---------- */
 
 .experiences-container {
     position: relative;
-    height: 80vh;
     width: 100%;
+    max-width: 1200px;
+    height: 70vh;
+    height: 70svh;
+    min-height: 420px;
     border-radius: 2em;
-    max-width: 1000px;
-    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
-    transition: .5s ease;
-}
-
-.experiences-container:hover {
-    transform: scale(1.02);
-    transition: .5s ease;
 }
 
 .experience {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
     border-radius: inherit;
-    background-size: cover;
-    background-position: center;
-    opacity: 0%;
-    visibility: 0%;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
     transition: .5s ease;
 }
 
 .experience.current {
-    opacity: 100%;
-    visibility: 100%;
-    transition: .5s ease;
+    opacity: 1;
+    visibility: visible;
 }
 
-.experience-overlay {
+.experience > img {
     position: absolute;
-    bottom: 1em;
-    left: 1em;
-    width: clamp(100px, 40%, 1000px);
-    height: clamp(100px, 40%, 1000px);
-    background-color: rgba(200, 200, 200, 0.2);
-    backdrop-filter: blur(8px) contrast(80%) brightness(130%);
-    border-radius: 1em;
-    border: 1px solid rgba(200, 200, 200, 0.5);
-    padding: 1em;
-    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
-    transition: ease 0.5s; 
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
-.experience-overlay:hover {
-    transform-origin: left bottom;
-    transform: scale(1.05);
-    transition: ease 0.5s; 
-    cursor: pointer;
+/* Riquadro di testo */
+.experience .experience-overlay {
+    inset: auto .75em .75em .75em;
 }
 
-/* Arrow for experiences section */
+.experience .experience-overlay:hover {
+    transform: none;
+}
+
+.experience-overlay h3 {
+    margin-bottom: .25em;
+    font-size: 1.4em;
+}
+
+/* Frecce */
 .experiences-arrow {
     display: flex;
     justify-content: center;
     align-items: center;
-    position: absolute;
-    bottom: 1em;
     width: 3em;
     height: 3em;
-    border-radius: 1000px;
-    border: 1px solid rgba(200, 200, 200, 0.5);
-    background-color: rgba(200, 200, 200, 0.2);
-    backdrop-filter: blur(8px) contrast(80%) brightness(130%);
-    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
-    transition: .5s ease;
-}
-
-.experiences-arrow:hover {
-    transform: scale(1.05);
-    transition: .5s ease;
+    border-radius: 50%;
     cursor: pointer;
 }
 
-.experiences-arrow.left {
-    right: calc(1em + 3em + 1em);
-}
-
-.experiences-arrow.right {
-    right: 1em;
-}
+.experiences-arrow.left  { inset: .75em 4.5em auto auto; }
+.experiences-arrow.right { inset: .75em .75em auto auto; }
 
 .experiences-arrow > img {
     width: 1.5em;
     height: 1.5em;
 }
 
-.experiences-arrow.left > img {
-    transform: translateX(-10%);
-}
-
-.experiences-arrow.right > img {
-    transform: translateX(10%) rotate(180deg);
-}
+.experiences-arrow.left > img  { transform: translateX(-10%); }
+.experiences-arrow.right > img { transform: translateX(10%) rotate(180deg); }
 
 
-
-
-/* Calendar Section */
-
-.calendar-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--background-secondary);
-    padding: 4em;
-}
+/* ---------- 2. Calendario ---------- */
 
 .calendar-container {
     display: flex;
     flex-direction: column;
-    position: relative;
     width: 100%;
-    max-width: 1000px;
-    transition: .5s ease;
+    max-width: 1200px;
 }
 
-.calendar-title {
-    margin-left: auto;
-    margin-right: auto;
-    padding-bottom: 1em;
-    font-size: 3em;
-}
-
+/* Mesi */
 .calendar-months {
-    padding-top: 1em;
     display: flex;
-    justify-content: center;
-    gap: 1.5em;
-    padding-bottom: 4em;
+    gap: .75em;
+    width: 100%;
+    min-width: 0;
+    padding: .5em .25em 1.5em;
+    overflow-x: auto;
+    scrollbar-width: none;
 }
 
 .calendar-months-button {
+    flex-shrink: 0;
+    padding: .5em 1em;
     color: var(--color-accent-dark);
-    padding: .5em 1em .5em 1em;
     border: 1px solid var(--color-accent-dark);
     border-radius: 1000px;
+    cursor: pointer;
     transition: .5s ease;
 }
 
@@ -196,68 +112,140 @@
     color: var(--white);
     background-color: var(--color-accent-dark);
     transform: scale(1.05);
-    transition: .5s ease;
-    cursor: pointer;
 }
 
-.calendar-months-button:hover {
-    cursor: pointer;
-}
-
+/* Eventi */
 .calendar-events {
     display: flex;
     flex-direction: column;
-    gap: 2em;
+    gap: 1em;
 }
 
 .calendar-event {
     display: flex;
-    align-items: center;
+    flex-direction: column;
     width: 100%;
-    height: 10em;
-    background-color: var(--background-main);
-    padding: 1em;
-    border-radius: 2em;
-    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
+    padding: 1.25em;
     color: var(--color-accent-dark);
-    transition: 0.5s ease;
-}
-
-.calendar-event:hover {
-    transform: scale(1.02);
-    transition: 0.5s ease;
+    background-color: var(--background-main);
+    border-radius: 1.5em;
+    transition: .5s ease;
 }
 
 .calendar-date-container {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    width: 7em;
+    align-items: baseline;
+    gap: .5em;
+    padding-bottom: .5em;
+    border-bottom: 2px solid var(--color-accent-dark);
 }
 
-.calendar-date-container > h1 {
-    font-size: 3em;
+.calendar-date-container > h3 {
+    font-size: 2em;
 }
 
 .calendar-event-divisor {
-    width: 2px;
-    height: 100%;
-    background-color: var(--color-accent-dark);
-    border-radius: 1000px;
+    display: none;
 }
 
 .calendar-event-description {
     display: flex;
     flex-direction: column;
-    margin-left: 1.5em;
-    height: 100%;
+    gap: .5em;
+    margin-top: .75em;
+}
+
+.calendar-event-description > h3 {
+    font-size: 1.2em;
 }
 
 .calendar-event-date {
-    padding: .5em 1em .5em 1em;
-    border-radius: 1000px;
-    background-color: rgba(200, 200, 200, 0.5);
-    font-size: .8em;
     width: fit-content;
+    padding: .5em 1em;
+    font-size: .8em;
+    background-color: rgba(200, 200, 200, 0.5);
+    border-radius: 1000px;
+}
+
+
+/* ---------- 3. Tablet e desktop ---------- */
+
+@media (width >= 769px) {
+    .experiences-container {
+        height: 80vh;
+        min-height: 0;
+        max-height: 600px;
+    }
+
+    .experience .experience-overlay {
+        inset: auto auto 1em 1em;
+        width: clamp(100px, 40%, 1000px);
+        height: clamp(100px, 40%, 1000px);
+    }
+
+    .experience .experience-overlay:hover {
+        transform: scale(1.05);
+    }
+
+    .experience-overlay h3 {
+        margin-bottom: 0;
+        font-size: 2em;
+    }
+
+    .experiences-arrow.left  { inset: auto 5em 1em auto; }
+    .experiences-arrow.right { inset: auto 1em 1em auto; }
+
+    .calendar-months {
+        justify-content: safe center;
+        gap: 1.5em;
+        padding-bottom: 4em;
+        scrollbar-width: auto;
+    }
+
+    .calendar-events {
+        gap: 2em;
+    }
+
+    .calendar-event {
+        flex-direction: row;
+        min-height: 10em;
+        padding: 1em;
+        border-radius: 2em;
+    }
+
+    .calendar-event:hover {
+        transform: scale(1.02);
+    }
+
+    .calendar-date-container {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 0;
+        flex-shrink: 0;
+        width: 7em;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    .calendar-date-container > h3 {
+        font-size: 3em;
+    }
+
+    .calendar-event-divisor {
+        display: block;
+        flex-shrink: 0;
+        width: 2px;
+        background-color: var(--color-accent-dark);
+        border-radius: 1000px;
+    }
+
+    .calendar-event-description {
+        gap: 0;
+        margin: 0 0 0 1.5em;
+    }
+
+    .calendar-event-description > h3 {
+        font-size: 1.5em;
+    }
 }

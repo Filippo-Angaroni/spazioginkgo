@@ -1,0 +1,137 @@
+/* =========================================================
+   spazio.css
+   1. Hero
+   2. Sezioni delle stanze
+   3. Tablet e desktop (da 769px)
+   4. Movimento ridotto
+   Base = mobile, come in root.css
+   ========================================================= */
+
+
+/* ---------- 1. Hero ---------- */
+
+.main-image {
+    min-height: 100svh;
+    height: auto;
+    padding: 6em 1.25em 3em;
+    text-align: center;
+}
+
+.main-image .page-title {
+    max-width: 18ch;
+    font-size: clamp(2.25rem, 7vw, 4rem);
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+.page-title span {
+    color: var(--color-accent-light);
+}
+
+.main-image a:focus-visible {
+    outline: 3px solid var(--color-accent-light);
+    outline-offset: 4px;
+}
+
+
+/* ---------- 2. Sezioni delle stanze ---------- */
+
+.section-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.space-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+    width: 100%;
+    max-width: 1200px;
+    margin-block: 1em;
+    color: var(--color-accent-dark);
+}
+
+.space-title {
+    font-size: clamp(2rem, 8vw, 3rem);
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+/* Verde più scuro: si legge bene sugli sfondi chiari */
+.space-title > span {
+    color: var(--color-accent-light);
+    font-weight: 700;
+    text-decoration-line: underline;
+    text-underline-offset: 4px;
+}
+
+.space-description {
+    padding-top: 1em;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.space-image-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: 60svh;
+    border-radius: 1.5em;
+    overflow: hidden;
+}
+
+.space-image-container > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+.space-image-container .overlay h2 {
+    font-size: 1.1rem;
+}
+
+
+/* ---------- 3. Tablet e desktop ---------- */
+
+@media (width >= 769px) {
+    .main-image {
+        padding-inline: 4em;
+    }
+
+    .space-container {
+        flex-direction: row;
+        gap: clamp(2em, 4vw, 4em);
+        min-height: 70vh;
+        margin-block: 2em;
+    }
+
+    .space-text-container {
+        flex: 1 1 45%;
+        min-width: 0;
+    }
+
+    .space-title {
+        padding-top: 1em;
+    }
+
+    .space-description {
+        padding-top: 2em;
+        font-size: 1.25rem;
+    }
+
+    .space-image-container {
+        flex: 1 1 55%;
+        min-width: 0;
+        width: auto;
+        aspect-ratio: auto;
+        max-height: none;
+        border-radius: 2em;
+    }
+
+    .space-image-container .overlay h2 {
+        font-size: 1.5rem;
+    }
+}
