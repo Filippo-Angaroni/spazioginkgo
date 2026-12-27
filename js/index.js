@@ -44,22 +44,41 @@ const eventsContainer = document.getElementById("calendar-events");
 
 function eventTemplate(event) {
     const hours = event.Hours
-        ? `<div class="calendar-event-date"><img src="../svgs/clock.svg" width="20px"><p class="lora-normal">${event.Hours}</p></div>`
+        ? `<div class="calendar-event-time"><img src="../svgs/clock.svg" width="20px"><p class="lora-normal">${event.Hours}</p></div>`
         : "";
 
-    return `
-        <article class="calendar-event default-box-shadow">
-            <div class="calendar-date-container">
-                <h3 class="lora-bold">${event.Number}</h3>
-                <p class="lora-bold">${event.Day}</p>
-            </div>
-            <div class="calendar-event-divisor"></div>
-            <div class="calendar-event-description">
-                ${hours}
-                <h3 class="montserrat-bold">${event.Title}</h3>
-                <p class="montserrat-normal">${event.Description}</p>
-            </div>
-        </article>`;
+    if (window.innerWidth >= 769) {
+        return `
+            <article class="calendar-event default-box-shadow">
+                <div class="calendar-date-container">
+                    <h3 class="lora-bold">${event.Number}</h3>
+                    <p class="lora-bold">${event.Day}</p>
+                </div>
+                <div class="calendar-event-divisor"></div>
+                <div class="calendar-event-description">
+                    ${hours}
+                    <h3 class="montserrat-bold">${event.Title}</h3>
+                    <p class="montserrat-normal">${event.Description}</p>
+                </div>
+            </article>`;
+    } else {
+        return `
+            <article class="calendar-event default-box-shadow">
+                <div class="calendar-date-time-container">
+                    <div class="calendar-date-container">
+                        <h3 class="lora-bold">${event.Number}</h3>
+                        <p class="lora-bold">${event.Day}</p>
+                    <div>
+                    ${hours}
+                </div>
+                <div class="calendar-event-divisor"></div>
+                <div class="calendar-event-description">
+                    <h3 class="montserrat-bold">${event.Title}</h3>
+                    <p class="montserrat-normal">${event.Description}</p>
+                </div>
+            </article>`;
+    }
+    
 }
 
 function showMonth(events, month) {
