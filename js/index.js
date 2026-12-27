@@ -1,20 +1,51 @@
 // ---------- Esperienze ----------
 
-const slider = document.querySelector(".experiences-container");
-const experiences = slider.querySelectorAll(".experience");
+const experiencesContainer = document.querySelector(".experiences-container");
+const experiences = experiencesContainer.querySelectorAll(".experience");
+const experiencesDotsContainer = document.querySelector(".experiences-dots-container");
 let currentIndex = 0;
 
-function changeExperience(direction) {
-    const step = direction === "left" ? -1 : 1;
-    const nextIndex = currentIndex + step;
-    if (nextIndex < 0 || nextIndex >= experiences.length) return;
+function createDots() {
+    for (let slide = 0; slide < experiences.length; slide++) {
+        const dotDiv = slide === 0 ? `
+            <div class="experiences-dot primary-transform-scale is-selected" onclick="changeExperience(${slide}, this)">
+            </div>
+        ` : `
+            <div class="experiences-dot primary-transform-scale" onclick="changeExperience(${slide}, this)">
+            </div>
+        `
+        experiencesDotsContainer.innerHTML += dotDiv;
+    }
+}
+
+createDots();
+
+function changeExperience(direction, src = null) {
+
+    const previousIndex = currentIndex;
+    let nextIndex = 0;
+
+    if (typeof(direction) == "number") {
+        nextIndex = direction;
+    } else {
+        const step = direction === "left" ? -1 : 1;
+        nextIndex = currentIndex + step;
+        if (nextIndex < 0 || nextIndex >= experiences.length) return;
+    }
 
     experiences[currentIndex].classList.remove("current");
     experiences[nextIndex].classList.add("current");
+    experiencesDotsContainer.children[currentIndex].classList.remove("is-selected");
+    experiencesDotsContainer.children[nextIndex].classList.add("is-selected");
+    
     currentIndex = nextIndex;
+
+
+
 }
 
-slider.querySelectorAll(".experiences-arrow").forEach((arrow) => {
+
+experiencesContainer.querySelectorAll(".experiences-arrow").forEach((arrow) => {
     arrow.addEventListener("click", () => changeExperience(arrow.dataset.direction));
 });
 
@@ -22,12 +53,12 @@ slider.querySelectorAll(".experiences-arrow").forEach((arrow) => {
 let startX = 0;
 let startY = 0;
 
-slider.addEventListener("touchstart", (event) => {
+experiencesContainer.addEventListener("touchstart", (event) => {
     startX = event.touches[0].clientX;
     startY = event.touches[0].clientY;
 }, { passive: true });
 
-slider.addEventListener("touchend", (event) => {
+experiencesContainer.addEventListener("touchend", (event) => {
     const dx = event.changedTouches[0].clientX - startX;
     const dy = event.changedTouches[0].clientY - startY;
 
@@ -35,6 +66,7 @@ slider.addEventListener("touchend", (event) => {
         changeExperience(dx < 0 ? "right" : "left");
     }
 }, { passive: true });
+
 
 
 // ---------- Calendario ----------
@@ -49,7 +81,7 @@ function eventTemplate(event) {
 
     if (window.innerWidth >= 769) {
         return `
-            <article class="calendar-event default-box-shadow">
+            <article class="calendar-event secondary-transform-scale default-box-shadow">
                 <div class="calendar-date-container">
                     <h3 class="lora-bold">${event.Number}</h3>
                     <p class="lora-bold">${event.Day}</p>
@@ -63,12 +95,12 @@ function eventTemplate(event) {
             </article>`;
     } else {
         return `
-            <article class="calendar-event default-box-shadow">
+            <article class="calendar-event secondary-transform-scale default-box-shadow">
                 <div class="calendar-date-time-container">
                     <div class="calendar-date-container">
                         <h3 class="lora-bold">${event.Number}</h3>
                         <p class="lora-bold">${event.Day}</p>
-                    <div>
+                    </div>
                     ${hours}
                 </div>
                 <div class="calendar-event-divisor"></div>
@@ -96,7 +128,7 @@ function showMonth(events, month) {
 
 function createCalendar(events) {
     const months = [...new Set(events.map((event) => event.Month))];
-
+    
     if (months.length === 0) {
         eventsContainer.textContent = "Nessun evento in programma.";
         return;
@@ -105,7 +137,7 @@ function createCalendar(events) {
     months.forEach((month) => {
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "montserrat-normal calendar-months-button";
+        button.className = "montserrat-normal calendar-months-button primary-transform-scale";
         button.textContent = month;
         button.addEventListener("click", () => showMonth(events, month));
         monthsContainer.append(button);
@@ -124,3 +156,4 @@ Papa.parse("./csv/events.csv", {
         eventsContainer.textContent = "Non è stato possibile caricare gli eventi. Ricarica la pagina.";
     }
 });
+

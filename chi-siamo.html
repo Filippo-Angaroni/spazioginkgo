@@ -4,24 +4,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spazio Ginkgo</title>
+    <title>Spazio | Spazio Ginkgo</title>
+    <meta name="description" content="Le stanze di Spazio Ginkgo: palestra, sala relax e spogliatoi.">
+    <link rel="icon" href="./imgs/Logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./css/root.css">
-    <link rel="stylesheet" href="./css/index.css">
-    <link rel="icon" href="./imgs/Logo.svg" type="image/x-icon">
-    <script>
-        fetch('header.html')
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById('header-placeholder').innerHTML = data;
-            })
-            .catch(error => console.error('Errore nel caricamento dell\'header:', error));
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.7.1/papaparse.min.js"></script>
+    <link rel="stylesheet" href="./css/template.css">
+    <link rel="stylesheet" href="./css/chi-siamo.css">
+    <script src="./js/header.js" defer></script>
 </head>
 
 <body>
+
     <div id="header-placeholder"></div>
 
+    <main>
+
+        <div class="main-image-container">
+            <div class="main-image">
+                <h1 class="lora-normal">Chi siamo?</h1>
+                <a class="montserrat-semi-bold primary-transform-scale" href="#gym-section">Scopri chi siamo</a>
+            </div>
+        </div>
+
+        <section id="gym-section" class="section bg-primary">
+            <div class="tdi-container">
+                <div class="tdi-text-container">
+                    <h2 class="tdi-title lora-bold">Emiliana Lorenzetti</h2>
+                    <p class="tdi-description montserrat-normal">Descrizione</p>
+                </div>
+                <div class="tdi-image-container default-box-shadow">
+                    <img class="image-zoom" src="./imgs/gym/gym1.jpg" alt="Palestra di Spazio Ginkgo">
+                    <div class="overlay light-overlay overlay-bottom-right">
+                        <h2 class="montserrat-bold">Emiliana</h2>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="relax-section" class="section bg-secondary">
+            <div class="tdi-container">
+                <div class="tdi-text-container">
+                    <h2 class="tdi-title lora-bold">Eugenia Morganti</h2>
+                    <p class="tdi-description montserrat-normal">Descrizione</p>
+                </div>
+                <div class="tdi-image-container default-box-shadow">
+                    <img class="image-zoom" src="./imgs/relax/relax1.jpg" alt="Sala relax di Spazio Ginkgo" loading="lazy">
+                    <div class="overlay light-overlay overlay-bottom-right">
+                        <h2 class="montserrat-bold">Eugenia</h2>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="changing-room-section" class="section bg-primary">
+            <div class="tdi-container">
+                <div class="tdi-text-container">
+                    <h2 class="tdi-title lora-bold">Elisabetta Morganti</span></h2>
+                    <p class="tdi-description montserrat-normal">Descrizione</p>
+                </div>
+                <div class="tdi-image-container default-box-shadow">
+                    <img class="image-zoom" src="./imgs/changing-room/changing-room1.jpg" alt="Spogliatoi di Spazio Ginkgo" loading="lazy">
+                    <div class="overlay light-overlay overlay-bottom-right">
+                        <h2 class="montserrat-bold">Elisabetta</h2>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
 
 </body>
 
