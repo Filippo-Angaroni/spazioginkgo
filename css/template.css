@@ -92,7 +92,7 @@
         width: auto;
         aspect-ratio: auto;
         max-height: none;
-        border-radius: 2em;
+        border-radius: 1.5em;
     }
 
     .tdi-image-container .overlay h2 {

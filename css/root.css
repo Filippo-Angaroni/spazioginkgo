@@ -213,18 +213,11 @@ body {
 .overlay-bottom-left  { inset: auto auto 1em 1em; --overlay-transform-origin: bottom left; }
 .overlay-bottom-right { inset: auto 1em 1em auto; --overlay-transform-origin: bottom right; }
 
-/* Image, background and object scale */
-.image-zoom {
-    transition: .5s ease;
-}
-
-.image-zoom:hover {
-    transform: scale(1.02);
-    transition: .5s ease;
-}
+/* Background and object scale */
 
 .background-zoom {
-    transition: background-size 2s ease;
+    transition: 2s ease;
+    cursor: pointer;
 }
 
 .background-zoom:hover {
@@ -233,6 +226,7 @@ body {
 
 .primary-transform-scale {
     transition: .5s ease;
+    cursor: pointer;
 }
 
 .primary-transform-scale:hover {
@@ -242,6 +236,7 @@ body {
 
 .secondary-transform-scale {
     transition: .5s ease;
+    cursor: pointer;
 }
 
 .secondary-transform-scale:hover {
