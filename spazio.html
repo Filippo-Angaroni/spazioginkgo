@@ -11,13 +11,26 @@
     <link rel="stylesheet" href="./css/template.css">
     <link rel="stylesheet" href="./css/spazio.css">
     <script src="./js/header.js" defer></script>
+    <script src="./js/gallery.js" defer></script>
 </head>
 
 <body>
 
+    
+
+
     <div id="header-placeholder"></div>
 
     <main>
+
+        <div class="imgs-gallery-section">
+            <div class="imgs-gallery-container">
+                
+            </div>
+            <div class="imgs-gallery-dots">
+
+            </div>
+        </div>
 
         <div class="main-image-container">
             <div class="main-image">
@@ -32,8 +45,10 @@
                     <h2 class="tdi-title lora-bold">La nostra <span class="lora-italic">palestra</span></h2>
                     <p class="tdi-description montserrat-normal">Uno spazio luminoso e raccolto, pensato per muoversi senza fretta né rumore. Parquet, luce naturale, specchi e tappetini accompagnano pratiche a corpo libero, mobilità e allenamento consapevole, lasciando sempre respiro al gesto.</p>
                 </div>
-                <div class="tdi-image-container default-box-shadow">
-                    <img class="secondary-transform-scale" src="./imgs/gym/gym1.jpg" alt="Palestra di Spazio Ginkgo">
+                <div class="tdi-image-container default-box-shadow">    
+                    <button class="tdi-button-img secondary-transform-scale gallery-trigger" data-images="./imgs/gym/gym1.jpg,./imgs/gym/gym2.jpg,./imgs/gym/gym3.jpg" alt="Palestra di Spazio Ginkgo">
+                        <img src="./imgs/gym/gym1.jpg">
+                    </button>
                     <div class="overlay light-overlay overlay-bottom-right">
                         <h2 class="montserrat-bold">Palestra</h2>
                     </div>
@@ -48,7 +63,9 @@
                     <p class="tdi-description montserrat-normal">Un passaggio lento tra l’energia del corpo e la quiete della mente. Sedute morbide, letture e pause senza schermi offrono un rifugio discreto dove fermarsi prima o dopo una sessione, o semplicemente ritrovare il ritmo.</p>
                 </div>
                 <div class="tdi-image-container default-box-shadow">
-                    <img class="secondary-transform-scale" src="./imgs/relax/relax1.jpg" alt="Sala relax di Spazio Ginkgo" loading="lazy">
+                    <button class="tdi-button-img secondary-transform-scale gallery-trigger" data-images="./imgs/relax/relax1.jpg,./imgs/relax/relax2.jpg,./imgs/relax/relax3.jpg" alt="Palestra di Spazio Ginkgo">
+                        <img src="./imgs/relax/relax1.jpg">
+                    </button>                    
                     <div class="overlay light-overlay overlay-bottom-right">
                         <h2 class="montserrat-bold">Sala relax</h2>
                     </div>
@@ -63,7 +80,9 @@
                     <p class="tdi-description montserrat-normal">Essenziali, curati e progettati per accompagnare l’inizio e la fine della giornata con naturalezza. Materiali caldi, ordine visivo e zone cambiate comode trasformano anche i minuti di preparazione in parte dell’esperienza.</p>
                 </div>
                 <div class="tdi-image-container default-box-shadow">
-                    <img class="secondary-transform-scale" src="./imgs/changing-room/changing-room1.jpg" alt="Spogliatoi di Spazio Ginkgo" loading="lazy">
+                    <button class="tdi-button-img secondary-transform-scale gallery-trigger" data-images="./imgs/changing-room/changing-room1.jpg,./imgs/changing-room/changing-room2.jpg,./imgs/changing-room/changing-room3.jpg" alt="Palestra di Spazio Ginkgo">
+                        <img src="./imgs/changing-room/changing-room1.jpg">
+                    </button>                    
                     <div class="overlay light-overlay overlay-bottom-right">
                         <h2 class="montserrat-bold">Spogliatoi</h2>
                     </div>

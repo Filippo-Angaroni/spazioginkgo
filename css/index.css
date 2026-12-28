@@ -101,7 +101,7 @@
 }
 
 .experiences-dot.is-selected {
-    background-color: var(--color-accent-light);
+    background-color: var(--color-accent-middle);
     transition: .5s ease;
     transform: scale(1.05);
 }
@@ -214,25 +214,6 @@
 /* ---------- 3. Tablet and desktop ---------- */
 
 @media (width >= 769px) {
-
-    .services-container {
-        flex-direction: row;
-        gap: clamp(2em, 4vw, 4em);
-    }
-
-    .services-title {
-        text-align: left;
-        padding-top: 1em;
-    }
-
-    .services-description {
-        padding-top: 2em;
-        font-size: 1.25rem;
-    }
-
-    .services-image-container {
-        width: 55%;
-    }
 
     .experiences-container {
         min-height: 0;
