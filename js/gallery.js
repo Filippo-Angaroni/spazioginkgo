@@ -27,7 +27,7 @@ function showGallery(element) {
         const className = i === 0 ? "imgs-gallery-dot is-selected" : "imgs-gallery-dot";
 
         const galleryDotElement = `
-            <div class="${className}" onclick="changeGalleryPhoto(${i})">
+            <button type="button" class="${className}" onclick="changeGalleryPhoto(${i})"></button>
         `;
 
         galleryDots.innerHTML += galleryDotElement;

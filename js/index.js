@@ -76,7 +76,7 @@ const eventsContainer = document.getElementById("calendar-events");
 
 function eventTemplate(event) {
     const hours = event.Hours
-        ? `<div class="calendar-event-time"><img src="../svgs/clock.svg" width="20px"><p class="lora-normal">${event.Hours}</p></div>`
+        ? `<div class="calendar-event-time"><img src="./svgs/clock.svg" width="20px"><p class="lora-normal">${event.Hours}</p></div>`
         : "";
 
     if (window.innerWidth >= 769) {
@@ -129,6 +129,9 @@ function showMonth(events, month) {
 function createCalendar(events) {
     const months = [...new Set(events.map((event) => event.Month))];
     
+    monthsContainer.innerHTML = "";
+    eventsContainer.innerHTML = "";
+
     if (months.length === 0) {
         eventsContainer.textContent = "Nessun evento in programma.";
         return;
@@ -146,14 +149,34 @@ function createCalendar(events) {
     showMonth(events, months[0]);
 }
 
-Papa.parse("./csv/events.csv", {
-    download: true,
-    header: true,
-    skipEmptyLines: true,
-    complete: (results) => createCalendar(results.data),
-    error: (error) => {
-        console.error("Errore nel caricamento degli eventi:", error);
-        eventsContainer.textContent = "Non è stato possibile caricare gli eventi. Ricarica la pagina.";
-    }
-});
+function readCalendar() {
 
+    Papa.parse("./csv/events.csv", {
+        download: true,
+        header: true,
+        skipEmptyLines: true,
+        complete: (results) => createCalendar(results.data),
+        error: (error) => {
+            console.error("Errore nel caricamento degli eventi:", error);
+            eventsContainer.textContent = "Non è stato possibile caricare gli eventi. Ricarica la pagina.";
+        }
+    });
+
+}
+
+readCalendar();
+
+let previousWindowWidth = window.innerWidth;
+
+window.addEventListener("resize", (event) => {
+    
+    const wasDesktop = previousWindowWidth >= 769;
+    const isDesktop = window.innerWidth >= 769; 
+
+    if (wasDesktop !== isDesktop) {
+        readCalendar();
+    }
+        
+    previousWindowWidth = window.innerWidth;
+
+})
