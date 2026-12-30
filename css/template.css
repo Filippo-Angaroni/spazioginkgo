@@ -75,7 +75,19 @@
     font-size: 1.1rem;
 }
 
+.tdi-image-icon{
+    width: 2em;
+    height: 2em;
+}
+
 /* ---------- 2. Tablet e desktop ---------- */
+.imgs-gallery-overlay-button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: .5em;
+}
+
 .imgs-gallery-section {
     display: none;
     flex-direction: column;
@@ -84,7 +96,7 @@
     justify-content: center;
     inset: 0;
     height: 100dvh;
-    background-color: rgba(0, 0, 0, 0);
+    background-color: rgba(0, 0, 0, .2);
     backdrop-filter: blur(8px) contrast(20%) brightness(150%);
     z-index: 2000;
     padding: 2em;
@@ -95,11 +107,46 @@
     display: flex;
 }
 
+.imgs-gallery-title-close-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
 .imgs-gallery-title {
     color: var(--color-accent-dark);
     margin-bottom: 1em;
     font-size: clamp(1.5em, 4vw, 3em);
+    margin: 0;
 }
+
+.imgs-gallery-close-button {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 44px;
+    height: 44px;
+    padding: 7px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.imgs-gallery-close-button > span {
+    width: 30px;
+    height: 4px;
+    background-color: var(--color-accent-dark);
+}
+
+.imgs-gallery-close-button > span:nth-child(1) {
+    transform: translateY(13px) rotate(45deg);
+}   
+
+.imgs-gallery-close-button > span:nth-child(2) {
+    transform: translateY(-13px) rotate(-45deg);
+}   
 
 .imgs-gallery-container {
     display: flex;
@@ -134,8 +181,8 @@
 }
 
 .imgs-gallery-dot {
-    width: 15px;
-    height: 15px;
+    width: 22px;
+    height: 22px;
     border-radius: 100px;
     background-color: var(--color-accent-dark);
     border: none;
@@ -144,6 +191,8 @@
 .imgs-gallery-dot.is-selected {
     background-color: var(--color-accent-middle);
 }
+
+
 
 /* ---------- 3. Tablet e desktop ---------- */
 

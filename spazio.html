@@ -17,12 +17,20 @@
 
 <body>
 
+    <a class="slip-link" href="#main-content">Salta al contenuto</a>
+
     <div id="header-placeholder"></div>
 
-    <main>
+    <main id="main-content">
 
         <div class="imgs-gallery-section">
-            <h2 class="lora-bold imgs-gallery-title">Galleria Immagini</h2>
+            <div class="imgs-gallery-title-close-container">
+                <h2 class="lora-bold imgs-gallery-title">Galleria Immagini</h2>
+                <button class="imgs-gallery-close-button" onclick="closeGallery()">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
             <div class="imgs-gallery-container">
                 
             </div>
@@ -48,8 +56,9 @@
                     <button class="tdi-button-img secondary-transform-scale gallery-trigger" data-images="./imgs/gym/gym1.jpg,./imgs/gym/gym2.jpg,./imgs/gym/gym3.jpg">
                         <img src="./imgs/gym/gym1.jpg">
                     </button>
-                    <div class="overlay light-overlay overlay-bottom-right">
-                        <h2 class="montserrat-bold">Palestra</h2>
+                    <div class="overlay light-overlay overlay-bottom-right imgs-gallery-overlay-button">
+                        <img class="tdi-image-icon" src="./svgs/imgs_icon.svg">
+                        <h2 class="montserrat-bold">3 foto</h2>
                     </div>
                 </div>
             </div>
@@ -65,8 +74,9 @@
                     <button class="tdi-button-img secondary-transform-scale gallery-trigger" data-images="./imgs/relax/relax1.jpg,./imgs/relax/relax2.jpg,./imgs/relax/relax3.jpg">
                         <img src="./imgs/relax/relax1.jpg">
                     </button>                    
-                    <div class="overlay light-overlay overlay-bottom-right">
-                        <h2 class="montserrat-bold">Sala relax</h2>
+                    <div class="overlay light-overlay overlay-bottom-right imgs-gallery-overlay-button">
+                        <img class="tdi-image-icon" src="./svgs/imgs_icon.svg">
+                        <h2 class="montserrat-bold">3 foto</h2>
                     </div>
                 </div>
             </div>
@@ -82,8 +92,9 @@
                     <button class="tdi-button-img secondary-transform-scale gallery-trigger" data-images="./imgs/changing-room/changing-room1.jpg,./imgs/changing-room/changing-room2.jpg,./imgs/changing-room/changing-room3.jpg">
                         <img src="./imgs/changing-room/changing-room1.jpg">
                     </button>                    
-                    <div class="overlay light-overlay overlay-bottom-right">
-                        <h2 class="montserrat-bold">Spogliatoi</h2>
+                    <div class="overlay light-overlay overlay-bottom-right imgs-gallery-overlay-button">
+                        <img class="tdi-image-icon" src="./svgs/imgs_icon.svg">
+                        <h2 class="montserrat-bold">3 foto</h2>
                     </div>
                 </div>
             </div>

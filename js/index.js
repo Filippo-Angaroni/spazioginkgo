@@ -7,14 +7,14 @@ let currentIndex = 0;
 
 function createDots() {
     for (let slide = 0; slide < experiences.length; slide++) {
-        const dotDiv = slide === 0 ? `
-            <div class="experiences-dot primary-transform-scale is-selected" onclick="changeExperience(${slide}, this)">
-            </div>
+        const dotButton = slide === 0 ? `
+            <button class="experiences-dot primary-transform-scale is-selected" onclick="changeExperience(${slide}, this)">
+            </button>
         ` : `
-            <div class="experiences-dot primary-transform-scale" onclick="changeExperience(${slide}, this)">
-            </div>
+            <button class="experiences-dot primary-transform-scale" onclick="changeExperience(${slide}, this)">
+            </button>
         `
-        experiencesDotsContainer.innerHTML += dotDiv;
+        experiencesDotsContainer.innerHTML += dotButton;
     }
 }
 

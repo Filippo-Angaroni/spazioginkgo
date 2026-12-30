@@ -14,6 +14,16 @@ async function loadHeader() {
     const button = placeholder.querySelector(".header-menu");
     const nav = placeholder.querySelector(".header-nav");
 
+    const normalizePath = (path) => path.replace(/\/index\.html$/, "/");
+    const currentPath = normalizePath(window.location.pathname);
+
+    nav.querySelectorAll("a[href]").forEach((link) => {
+        const linkPath = normalizePath(new URL(link.getAttribute("href"), window.location.href).pathname);
+        if (linkPath === currentPath) {
+            link.setAttribute("aria-current", "page");
+        }
+    });
+
     button.addEventListener("click", () => {
         const isOpen = nav.classList.toggle("is-open");
         button.setAttribute("aria-expanded", isOpen);

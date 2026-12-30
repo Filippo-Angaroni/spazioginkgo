@@ -6,6 +6,7 @@ const galleryDots = document.querySelector(".imgs-gallery-dots");
 let currentIndexPhoto = 0;
 
 function closeGallery() {
+    galleryContainer.scroll(0, 0);
     gallerySection.classList.remove("is-open");
     galleryContainer.innerHTML = "";
     galleryDots.innerHTML = "";
@@ -66,14 +67,17 @@ gallerySection.addEventListener("click", (event) => {
 });
 
 galleryContainer.addEventListener("scroll", (event) => {
+
+    if (galleryContainer.children.length === 0) {
+        return; 
+    }
+
     const scrollWidth = galleryContainer.scrollWidth;
     const currentScroll = galleryContainer.scrollLeft;
 
     const oneScrollWidth = scrollWidth / galleryContainer.children.length;
 
     const index = Math.round(currentScroll / oneScrollWidth);
-
-    console.log(index);
 
     if (currentIndexPhoto != index) {
 

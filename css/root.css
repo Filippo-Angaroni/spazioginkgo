@@ -43,8 +43,27 @@ body:has(.imgs-gallery-section.is-open) {
 }
 
 :focus-visible {
-    outline: 3px solid var(--color-accent-light);
+    outline: 3px solid var(--color-accent-dark);
     outline-offset: 3px;
+}
+
+.skip-link {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 2100;
+    padding: .75em 1.25em;
+    color: var(--white);
+    background-color: var(--color-accent-dark);
+    border-radius: .75em;
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-200%);
+    transition: transform .2s ease;
+}
+
+.skip-link:focus-visible {
+    transform: translateY(0);
 }
 
 
@@ -95,11 +114,12 @@ body:has(.imgs-gallery-section.is-open) {
 
 /* Overlays */
 .overlay {
-    --overlay-bg: rgba(200, 200, 200, 0.2);
+    --overlay-bg: rgba(200, 200, 200, 0.4);
     --overlay-brightness: 130%;
     --overlay-transform-origin: bottom left;
 
     position: absolute;
+    display: flex;
     bottom: 1em;
     left: 1em;
     padding: 1em;
@@ -178,7 +198,7 @@ body:has(.imgs-gallery-section.is-open) {
     text-align: center;
     color: var(--white);
     background:
-        linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+        linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
         url('../imgs/specchio.jpg') center / cover no-repeat;
 }
 
@@ -244,5 +264,18 @@ body:has(.imgs-gallery-section.is-open) {
 
     .main-image {
         height: 100vh;
+    }
+}
+
+/* ---------- 9. Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }
