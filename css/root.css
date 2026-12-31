@@ -119,7 +119,6 @@ body:has(.imgs-gallery-section.is-open) {
     --overlay-transform-origin: bottom left;
 
     position: absolute;
-    display: flex;
     bottom: 1em;
     left: 1em;
     padding: 1em;

@@ -25,7 +25,7 @@ function showGallery(element) {
         `
         galleryContainer.innerHTML += imgElement;
 
-        const className = i === 0 ? "imgs-gallery-dot is-selected" : "imgs-gallery-dot";
+        const className = i === 0 ? "imgs-gallery-dot primary-transform-scale is-selected" : "imgs-gallery-dot primary-transform-scale";
 
         const galleryDotElement = `
             <button type="button" class="${className}" onclick="changeGalleryPhoto(${i})"></button>
@@ -51,6 +51,19 @@ function changeGalleryPhoto(index){
     });
 
     changeDot(index);
+
+}
+
+function scrollGallery(direction) {
+    let index = 0;
+
+    if (direction === "left" && currentIndexPhoto > 0) {
+        index = -1;
+    } else if (direction === "right" && currentIndexPhoto < galleryContainer.children.length) {
+        index = 1;
+    }
+
+    changeGalleryPhoto(currentIndexPhoto + index);
 
 }
 

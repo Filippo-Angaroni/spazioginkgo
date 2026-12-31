@@ -81,11 +81,13 @@
 }
 
 /* ---------- 2. Tablet e desktop ---------- */
-.imgs-gallery-overlay-button {
+.imgs-gallery-overlay-call {
     display: flex;
     flex-direction: row;
     align-items: center;
     gap: .5em;
+    border: none;
+    pointer-events: none;
 }
 
 .imgs-gallery-section {
@@ -95,12 +97,14 @@
     align-items: center;
     justify-content: center;
     inset: 0;
+    width: 100vw;
     height: 100dvh;
-    background-color: rgba(0, 0, 0, .2);
+    background-color: rgba(200, 200, 200, .2);
     backdrop-filter: blur(8px) contrast(20%) brightness(150%);
     z-index: 2000;
     padding: 2em;
     gap: 1em;
+    border: none
 }
 
 .imgs-gallery-section.is-open {
@@ -113,6 +117,7 @@
     justify-content: space-between;
     align-items: center;
     width: 100%;
+    max-width: 1200px;
 }
 
 .imgs-gallery-title {
@@ -153,7 +158,8 @@
     flex-direction: row;
     align-items: center;
     gap: 1em;
-    width: min(100%, 1200px);
+    width: 100%;
+    max-width: 1200px;
     height: 60vh;
     overflow-x: auto;
     overflow-y: hidden;
@@ -167,10 +173,43 @@
 .imgs-gallery-img {
     flex: 0 0 80%;
     height: 100%;
-    max-width: 80%;
     object-fit: cover;
     scroll-snap-align: center;
     border-radius: 1.5em;
+    aspect-ratio: 9 / 16;
+}
+
+.imgs-gallery-dots-arrows-container {
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    max-width: 1200px;
+    gap: 2em;
+}
+
+.imgs-gallery-arrow-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3em;
+    height: 3em;
+    border: none;
+    border-radius: 100px;
+    background-color: var(--color-accent-middle);
+    cursor: pointer;
+}
+
+.imgs-gallery-arrow-img {
+    width: 1.5em;
+    height: 1.5em;
+}
+
+.imgs-gallery-arrow-img.left { 
+    transform: translateX(-10%);
+}
+
+.imgs-gallery-arrow-img.right { 
+    transform: translateX(10%) rotate(180deg);
 }
 
 .imgs-gallery-dots {
@@ -186,6 +225,7 @@
     border-radius: 100px;
     background-color: var(--color-accent-dark);
     border: none;
+    cursor: pointer;
 }
 
 .imgs-gallery-dot.is-selected {
@@ -231,4 +271,10 @@
     .tdi-image-container .overlay h2 {
         font-size: 1.5rem;
     }
+
+
+    .imgs-gallery-img {
+        aspect-ratio: 4 / 5;
+    }
+
 }

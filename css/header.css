@@ -13,11 +13,6 @@
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
-/* Spazio sotto l'header nelle pagine che lo caricano con fetch */
-.content-spacer {
-    height: var(--header-height);
-}
-
 .header-logo {
     position: relative;
     z-index: 1010;
@@ -120,6 +115,8 @@
 .header-nav a[aria-current="page"] {
     color: var(--color-accent-middle);
     font-weight: 700;
+    font-family: "Montserrat";
+    font-style: italic;
     text-decoration: underline;
     text-underline-offset: 6px;
     text-decoration-thickness: 2px;

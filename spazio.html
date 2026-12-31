@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spazio | Spazio Ginkgo</title>
     <meta name="description" content="Le stanze di Spazio Ginkgo: palestra, sala relax e spogliatoi.">
-    <link rel="icon" href="./imgs/Logo.svg" type="image/svg+xml">
+    <link rel="icon" href="./svgs/Logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./css/root.css">
     <link rel="stylesheet" href="./css/template.css">
     <link rel="stylesheet" href="./css/spazio.css">
@@ -17,13 +17,13 @@
 
 <body>
 
-    <a class="slip-link" href="#main-content">Salta al contenuto</a>
+    <a class="skip-link" href="#gym-section">Salta al contenuto</a>
 
     <div id="header-placeholder"></div>
 
     <main id="main-content">
 
-        <div class="imgs-gallery-section">
+        <dialog class="imgs-gallery-section">
             <div class="imgs-gallery-title-close-container">
                 <h2 class="lora-bold imgs-gallery-title">Galleria Immagini</h2>
                 <button class="imgs-gallery-close-button" onclick="closeGallery()">
@@ -34,10 +34,18 @@
             <div class="imgs-gallery-container">
                 
             </div>
-            <div class="imgs-gallery-dots">
-
+            <div class="imgs-gallery-dots-arrows-container">
+                <button class="imgs-gallery-arrow-button primary-transform-scale" onclick="scrollGallery('left')">
+                    <img class="imgs-gallery-arrow-img left" src="./svgs/arrow.svg">
+                </button>
+                <div class="imgs-gallery-dots">
+                    
+                </div>
+                <button class="imgs-gallery-arrow-button primary-transform-scale" onclick="scrollGallery('right')">
+                    <img class="imgs-gallery-arrow-img right" src="./svgs/arrow.svg">
+                </button>
             </div>
-        </div>
+        </dialog>
 
         <div class="main-image-container">
             <div class="main-image">
@@ -53,10 +61,10 @@
                     <p class="tdi-description montserrat-normal">Uno spazio luminoso e raccolto, pensato per muoversi senza fretta né rumore. Parquet, luce naturale, specchi e tappetini accompagnano pratiche a corpo libero, mobilità e allenamento consapevole, lasciando sempre respiro al gesto.</p>
                 </div>
                 <div class="tdi-image-container default-box-shadow">    
-                    <button class="tdi-button-img secondary-transform-scale gallery-trigger" data-images="./imgs/gym/gym1.jpg,./imgs/gym/gym2.jpg,./imgs/gym/gym3.jpg">
+                    <button type="button" class="tdi-button-img secondary-transform-scale gallery-trigger" data-images="./imgs/gym/gym1.jpg,./imgs/gym/gym2.jpg,./imgs/gym/gym3.jpg">
                         <img src="./imgs/gym/gym1.jpg">
                     </button>
-                    <div class="overlay light-overlay overlay-bottom-right imgs-gallery-overlay-button">
+                    <div class="overlay light-overlay overlay-bottom-right imgs-gallery-overlay-call">
                         <img class="tdi-image-icon" src="./svgs/imgs_icon.svg">
                         <h2 class="montserrat-bold">3 foto</h2>
                     </div>
@@ -71,10 +79,10 @@
                     <p class="tdi-description montserrat-normal">Un passaggio lento tra l’energia del corpo e la quiete della mente. Sedute morbide, letture e pause senza schermi offrono un rifugio discreto dove fermarsi prima o dopo una sessione, o semplicemente ritrovare il ritmo.</p>
                 </div>
                 <div class="tdi-image-container default-box-shadow">
-                    <button class="tdi-button-img secondary-transform-scale gallery-trigger" data-images="./imgs/relax/relax1.jpg,./imgs/relax/relax2.jpg,./imgs/relax/relax3.jpg">
+                    <button type="button" class="tdi-button-img secondary-transform-scale gallery-trigger" data-images="./imgs/relax/relax1.jpg,./imgs/relax/relax2.jpg,./imgs/relax/relax3.jpg">
                         <img src="./imgs/relax/relax1.jpg">
                     </button>                    
-                    <div class="overlay light-overlay overlay-bottom-right imgs-gallery-overlay-button">
+                    <div class="overlay light-overlay overlay-bottom-right imgs-gallery-overlay-call">
                         <img class="tdi-image-icon" src="./svgs/imgs_icon.svg">
                         <h2 class="montserrat-bold">3 foto</h2>
                     </div>
@@ -89,10 +97,10 @@
                     <p class="tdi-description montserrat-normal">Essenziali, curati e progettati per accompagnare l’inizio e la fine della giornata con naturalezza. Materiali caldi, ordine visivo e zone cambiate comode trasformano anche i minuti di preparazione in parte dell’esperienza.</p>
                 </div>
                 <div class="tdi-image-container default-box-shadow">
-                    <button class="tdi-button-img secondary-transform-scale gallery-trigger" data-images="./imgs/changing-room/changing-room1.jpg,./imgs/changing-room/changing-room2.jpg,./imgs/changing-room/changing-room3.jpg">
+                    <button type="button" class="tdi-button-img secondary-transform-scale gallery-trigger" data-images="./imgs/changing-room/changing-room1.jpg,./imgs/changing-room/changing-room2.jpg,./imgs/changing-room/changing-room3.jpg">
                         <img src="./imgs/changing-room/changing-room1.jpg">
                     </button>                    
-                    <div class="overlay light-overlay overlay-bottom-right imgs-gallery-overlay-button">
+                    <div class="overlay light-overlay overlay-bottom-right imgs-gallery-overlay-call">
                         <img class="tdi-image-icon" src="./svgs/imgs_icon.svg">
                         <h2 class="montserrat-bold">3 foto</h2>
                     </div>

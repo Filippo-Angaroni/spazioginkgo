@@ -1,0 +1,11 @@
+.hands-container {
+    display: flex;
+    justify-content: center;
+    max-width: 1200px;
+    gap: 2em;
+}
+
+.hand-container {
+    width: 5em;
+    height: 5em;
+}

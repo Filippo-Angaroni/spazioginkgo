@@ -92,6 +92,9 @@ function eventTemplate(event) {
                     <h3 class="montserrat-bold">${event.Title}</h3>
                     <p class="montserrat-normal">${event.Description}</p>
                 </div>
+                <button class="calendar-event-booking-button default-box-shadow primary-transform-scale">
+                    <h3 class="montserrat-bold">Prenota</h3>
+                </button>
             </article>`;
     } else {
         return `
@@ -108,6 +111,9 @@ function eventTemplate(event) {
                     <h3 class="montserrat-bold">${event.Title}</h3>
                     <p class="montserrat-normal">${event.Description}</p>
                 </div>
+                <button class="calendar-event-booking-button default-box-shadow primary-transform-scale">
+                    <h3 class="montserrat-bold">Prenota</h3>
+                </button>
             </article>`;
     }
     
