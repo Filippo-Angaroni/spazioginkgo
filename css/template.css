@@ -19,6 +19,10 @@
     color: var(--color-accent-dark);
 }
 
+.tdi-main-title {
+    font-size: clamp(3rem, 10vw, 4rem);
+}
+
 .tdi-title {
     font-size: clamp(2rem, 8vw, 3rem);
     line-height: 1.2;

@@ -1,11 +1,37 @@
-.hands-container {
+.hands-section {
     display: flex;
-    justify-content: center;
-    max-width: 1200px;
-    gap: 2em;
+    flex-direction: column;
+    margin: 0;
+    padding: 4em 0px 0px 0px;
 }
 
-.hand-container {
-    width: 5em;
-    height: 5em;
+.hands-section-title {
+    padding-bottom: 4rem;
+    font-size: clamp(2rem, 8vw, 3rem);
+    text-align: center;
+}
+
+.hand-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 1em;
+
+}
+
+.hand-path {
+    fill: none;
+    stroke: var(--color-accent-dark);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 3px;
+}
+
+.line-hand-path {
+    fill: none;
+    stroke: var(--color-accent-middle);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 20px;
 }
